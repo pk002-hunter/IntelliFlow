@@ -19,6 +19,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 from src.agents.dqn.train_dqn import train_dqn
 from src.agents.ppo.train_ppo import train_ppo
+from src.agents.ppo.train_marl_corridor import train_marl_corridor
 
 
 def main():
@@ -33,9 +34,9 @@ def main():
     parser.add_argument(
         "--agent",
         type=str,
-        choices=["dqn", "ppo"],
+        choices=["dqn", "ppo", "marl"],
         default="dqn",
-        help="RL algorithm to train ('dqn' or 'ppo')"
+        help="RL algorithm to train ('dqn', 'ppo', or 'marl' 3-junction coordinator)"
     )
     parser.add_argument(
         "--timesteps",
@@ -76,6 +77,12 @@ def main():
             total_timesteps=args.timesteps,
             network=args.network,
             config_path=args.config,
+            seed=args.seed,
+            gui=args.gui
+        )
+    elif args.agent == "marl":
+        train_marl_corridor(
+            total_timesteps=args.timesteps,
             seed=args.seed,
             gui=args.gui
         )

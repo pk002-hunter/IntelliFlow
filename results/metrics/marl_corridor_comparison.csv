@@ -1,0 +1,4 @@
+Controller,Spine Mean Queue (vehs),Kusumkhera Mean Q,Mukhani Mean Q,Tikonia Mean Q,Max Spine Queue,Mean Speed (km/h),EW Green-Wave Align (%),Queue Reduction vs Static (%)
+Static Uncoordinated Spine,39.19,3.84,32.04,3.31,87,36.03,31.7,+0.0%
+Single-Agent PPO (Mukhani Only),38.13,4.56,30.23,3.34,90,35.78,0.0,+2.7%
+Coordinated 3-Agent MAPPO (Spine),36.48,4.79,30.92,0.77,96,36.66,51.7,+6.9%

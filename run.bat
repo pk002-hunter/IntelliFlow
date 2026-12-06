@@ -35,7 +35,7 @@ echo   1. Mukhani Chauraha - Trained PPO AI Control (Live SUMO-GUI)
 echo   2. Mukhani Chauraha - Webster's Fixed-Time Cycles (Baseline 1)
 echo   3. Mukhani Chauraha - Inductive Loop Sensor-Actuated (Baseline 2)
 echo   4. Mukhani Chauraha - Double DQN Agent (Baseline 3)
-echo   5. Full Haldwani City Corridors (Live AI Signal Control)
+echo   5. Full Haldwani City Corridors (MAPPO 3-Junction Green-Wave AI)
 echo.
 echo   [STANDALONE ROAD NETWORK AND PEAK TRAFFIC VISUALIZERS]
 echo   6. View Complete 37,000+ Streets Real OSM City Network
@@ -109,10 +109,10 @@ goto :menu
 :run_demo_haldwani
 echo.
 echo ===================================================================
-echo   Launching Live AI Demo with PPO Agent: Full Haldwani Network
-echo   (AI model actively manages arterials and hospital corridors)
+echo   Launching Live Coordinated MAPPO Corridor AI: Haldwani Spine
+echo   (Jointly controls Kusumkhera ^<--^> Mukhani ^<--^> Tikonia Green Wave)
 echo ===================================================================
-"%PYTHON%" scripts\demo.py --network haldwani --agent ppo --delay 35
+"%PYTHON%" scripts\demo.py --network haldwani --agent marl --delay 35
 pause
 goto :menu
 

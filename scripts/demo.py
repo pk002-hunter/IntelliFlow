@@ -20,6 +20,58 @@ if hasattr(sys.stdout, "reconfigure"):
 
 from stable_baselines3 import PPO, DQN
 from src.environment.sumo_env import make_env
+from src.environment.marl_corridor_env import make_marl_env
+
+
+def run_marl_gui_demo(model_path: str = None, delay: int = 35, steps: int = 1800):
+    """Launches SUMO-GUI with 3-junction Coordinated MAPPO Spine Control (Kusumkhera <-> Mukhani <-> Tikonia)."""
+    print("\n========================================================")
+    print("  IntelliFlow 🚦 Live MAPPO Corridor Green-Wave Demo")
+    print("  Coordinated Nodes: Kusumkhera <-> Mukhani <-> Tikonia")
+    print(f"  Visual Step Delay: {delay}ms | Max Steps: {steps}")
+    print("========================================================\n")
+
+    resolved_path = model_path or os.path.join(
+        PROJECT_ROOT, "results", "models", "ppo", "haldwani_marl", "mappo_corridor_final.zip"
+    )
+    model = None
+    if os.path.exists(resolved_path):
+        print(f"Loading trained MAPPO corridor weights from: {resolved_path}")
+        model = PPO.load(resolved_path)
+    else:
+        print(f"Warning: MAPPO weights not found at {resolved_path}. Running coordinated EW heuristic.")
+
+    env = make_marl_env(gui=True, gui_delay=delay, max_steps=steps, delta_time=5)
+    try:
+        obs, _ = env.reset(seed=42)
+        terminated = False
+        step_idx = 0
+
+        print("\n[COORDINATED 3-JUNCTION CORRIDOR SIMULATION RUNNING]")
+        print("Time(s) | Kusumkhera | Mukhani    | Tikonia    | Wave% | Spine Q | Avg km/h")
+        print("-" * 80)
+
+        while not terminated and step_idx * 5 < steps:
+            if model is not None:
+                action, _ = model.predict(obs, deterministic=True)
+            else:
+                action = [1, 1, 1] if (step_idx % 8) < 6 else [0, 0, 0]
+
+            obs, reward, terminated, truncated, info = env.step(action)
+            step_idx += 1
+            axes = info["current_axes"]
+            lbl = lambda ax: "EW-Art" if ax == 1 else "NS-Col"
+            if info["sim_step"] % 10 == 0:
+                print(
+                    f" {info['sim_step']:>5}s | {lbl(axes[0]):<10} | {lbl(axes[1]):<10} | {lbl(axes[2]):<10} | "
+                    f"{info['green_wave_alignment']*100:>4.0f}% | {info['total_halting']:>7.0f} | {info['mean_speed']*3.6:>8.1f}"
+                )
+            time.sleep(0.01)
+    except KeyboardInterrupt:
+        print("\nMAPPO corridor demo interrupted by user.")
+    finally:
+        env.close()
+        print("SUMO-GUI MARL session closed cleanly.")
 
 
 def run_live_gui_demo(
@@ -32,6 +84,9 @@ def run_live_gui_demo(
     """
     Launches SUMO-GUI with real-time visual playback and active AI signal control.
     """
+    if agent.lower() == "marl":
+        run_marl_gui_demo(model_path=model_path, delay=delay, steps=steps)
+        return
     print("\n========================================================")
     print("  IntelliFlow 🚦 Live SUMO-GUI Visual Simulation Demo")
     print(f"  Network: {network.upper()} | Controller: {agent.upper()}")
@@ -175,7 +230,7 @@ def run_live_gui_demo(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Live SUMO-GUI Visual Simulation Demo")
     parser.add_argument("--network", type=str, choices=["single", "mukhani", "haldwani"], default="mukhani", help="Road network to visualize")
-    parser.add_argument("--agent", type=str, choices=["ppo", "dqn", "fixed", "actuated"], default="ppo", help="Controller type")
+    parser.add_argument("--agent", type=str, choices=["ppo", "dqn", "fixed", "actuated", "marl"], default="ppo", help="Controller type")
     parser.add_argument("--model", type=str, default=None, help="Path to custom trained model zip checkpoint")
     parser.add_argument("--delay", type=int, default=60, help="Simulation step delay in ms for visible motion (default: 60)")
     parser.add_argument("--steps", type=int, default=1800, help="Total simulation seconds to run")
