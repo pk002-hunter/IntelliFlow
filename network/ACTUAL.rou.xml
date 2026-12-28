@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="two_wheeler" vClass="motorcycle" length="2.1" width="0.8" 
+           accel="3.5" decel="5.0" sigma="0.6" maxSpeed="16.67" 
+           minGap="1.0" color="0.2,0.8,0.4" latAlignment="arbitrary"/>
+
+    <!-- 2. Auto-Rickshaws & E-Rickshaws (Vikrams) - 30% Volume, Frequent stops, low acceleration -->
+    <vType id="auto_rickshaw" vClass="passenger" length="3.2" width="1.4" 
+           accel="1.8" decel="3.5" sigma="0.7" maxSpeed="10.0" 
+           minGap="1.5" color="0.95,0.75,0.1" latAlignment="arbitrary"/>
+
+    <!-- 3. Passenger Cars (Hatchbacks, Sedans, SUVs) - 22% Volume -->
+    <vType id="car" vClass="passenger" length="4.6" width="1.8" 
+           accel="2.6" decel="4.5" sigma="0.5" maxSpeed="13.89" 
+           minGap="2.5" color="0.85,0.25,0.2"/>
+
+    <!-- 4. Buses & Mini-Trucks - 8% Volume, High passenger capacity (PCU ~3.0) -->
+    <vType id="bus" vClass="bus" length="11.0" width="2.5" 
+           accel="1.2" decel="3.5" sigma="0.4" maxSpeed="10.0" 
+           minGap="3.0" color="0.15,0.35,0.85"/>
+
+    <!-- 5. Emergency Ambulance (Priority Corridor towards Sushila Tiwari Hospital) -->
+    <vType id="ambulance" vClass="emergency" length="5.5" width="2.0" 
+           accel="3.8" decel="5.5" sigma="0.2" maxSpeed="19.44" 
+           minGap="1.5" color="1.0,1.0,1.0" speedFactor="1.3"/>
+
+<!-- From kaladhungi east -->
+    <route id="r_KE2KW" edges="KE2M M2KW"/>
+    <route id="r_KE2C" edges="KE2M M2C"/>
+    <route id="r_KE2PC" edges="KE2M M2PC"/>
+    <route id="r_KE2KE" edges="KE2M M2KE"/>
+<!-- From kaladhungi west -->
+    <route id="r_KW2KE" edges="KW2M M2KE"/>
+    <route id="r_KW2C" edges="KW2M M2C"/>
+    <route id="r_KW2PC" edges="KW2M M2PC"/>
+    <route id="r_KW2KW" edges="KW2M M2KW"/>
+<!-- From Choti Mukhani -->
+    <route id="r_C2PC" edges="C2M M2PC"/>
+    <route id="r_C2KE" edges="C2M M2KE"/>
+    <route id="r_C2KW" edges="C2M M2KW"/>
+    <route id="r_C2C" edges="C2M M2C"/>
+<!-- From Panchaki -->
+    <route id="r_PC2C" edges="PC2M M2C"/>
+    <route id="r_PC2KE" edges="PC2M M2KE"/>
+    <route id="r_PC2KW" edges="PC2M M2KW"/>
+    <route id="r_PC2PC" edges="PC2M M2PC"/>
+
+<!-- Traffic Flows (3,600s Simulation: ~3,800 veh/hr peak flow) -->
+<!-- From kaladhungi east to west -->
+    <flow id="flow_KE_bike" type="two_wheeler" route="r_KE2KW" begin="0" end="3600" vehsPerHour="150"/>
+    <flow id="flow_KE_auto" type="auto_rickshaw" route="r_KE2KW" begin="0" end="3600" vehsPerHour="120"/>
+    <flow id="flow_KE_car"  type="car"          route="r_KE2KW" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_KE_bus"  type="bus"          route="r_KE2KW" begin="0" end="3600" vehsPerHour="10"/>
+<!-- From kaladhungi west to east -->
+    <flow id="flow_KW_bike" type="two_wheeler" route="r_KW2KE" begin="0" end="3600" vehsPerHour="150"/>
+    <flow id="flow_KW_auto" type="auto_rickshaw" route="r_KW2KE" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_KW_car"  type="car"          route="r_KW2KE" begin="0" end="3600" vehsPerHour="80"/>
+    <flow id="flow_KW_bus"  type="bus"          route="r_KW2KE" begin="0" end="3600" vehsPerHour="10"/>
+<!-- From Kaladhungi east to Choti Mukhani (KE2C) -->
+    <flow id="flow_KE2C_bike" type="two_wheeler" route="r_KE2C" begin="0" end="3600" vehsPerHour="150"/>
+    <flow id="flow_KE2C_auto" type="auto_rickshaw" route="r_KE2C" begin="0" end="3600" vehsPerHour="120"/>
+    <flow id="flow_KE2C_car"  type="car"          route="r_KE2C" begin="0" end="3600" vehsPerHour="10"/>
+    <flow id="flow_KE2C_bus"  type="bus"          route="r_KE2C" begin="0" end="3600" vehsPerHour="10"/>
+<!-- From Kaladhungi west to Choti Mukhani (KW2C) -->
+    <flow id="flow_KW2C_bike" type="two_wheeler" route="r_KW2C" begin="0" end="3600" vehsPerHour="150"/>
+    <flow id="flow_KW2C_auto" type="auto_rickshaw" route="r_KW2C" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_KW2C_car"  type="car"          route="r_KW2C" begin="0" end="3600" vehsPerHour="80"/>
+    <flow id="flow_KW2C_bus"  type="bus"          route="r_KW2C" begin="0" end="3600" vehsPerHour="10"/>
+<!-- From Kaladhungi East to Panchaki (KE2PC) -->
+    <flow id="flow_KE2PC_bike" type="two_wheeler" route="r_KE2PC" begin="0" end="3600" vehsPerHour="150"/>
+    <flow id="flow_KE2PC_auto" type="auto_rickshaw" route="r_KE2PC" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_KE2PC_car"  type="car"          route="r_KE2PC" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_KE2PC_bus"  type="bus"          route="r_KE2PC" begin="0" end="3600" vehsPerHour="10"/>
+<!-- From Kaladhungi west to Panchaki (KW2PC) -->
+    <flow id="flow_KW2PC_bike" type="two_wheeler" route="r_KW2PC" begin="0" end="3600" vehsPerHour="150"/>
+    <flow id="flow_KW2PC_auto" type="auto_rickshaw" route="r_KW2PC" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_KW2PC_car"  type="car"          route="r_KW2PC" begin="0" end="3600" vehsPerHour="80"/>
+    <flow id="flow_KW2PC_bus"  type="bus"          route="r_KW2PC" begin="0" end="3600" vehsPerHour="10"/>
+<!-- From Choti Mukhani to Panchaki (C2PC) -->
+    <flow id="flow_C2PC_bike" type="two_wheeler" route="r_C2PC" begin="0" end="3600" vehsPerHour="150"/>
+    <flow id="flow_C2PC_auto" type="auto_rickshaw" route="r_C2PC" begin="0" end="3600" vehsPerHour="80"/>
+    <flow id="flow_C2PC_car"  type="car"          route="r_C2PC" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="flow_C2PC_bus"  type="bus"          route="r_C2PC" begin="0" end="3600" vehsPerHour="20"/>
+<!-- From Choti Mukhani to Kaladhungi East (C2KE)  -->
+    <flow id="flow_C2KE_bike" type="two_wheeler" route="r_C2KE" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_C2KE_auto" type="auto_rickshaw" route="r_C2KE" begin="0" end="3600" vehsPerHour="80"/>
+    <flow id="flow_C2KE_car"  type="car"          route="r_C2KE" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="flow_C2KE_bus"  type="bus"          route="r_C2KE" begin="0" end="3600" vehsPerHour="20"/>
+<!-- From Choti Mukhani to Kaladhungi West (C2KW)  -->
+    <flow id="flow_C2KW_bike" type="two_wheeler" route="r_C2KW" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_C2KW_auto" type="auto_rickshaw" route="r_C2KW" begin="0" end="3600" vehsPerHour="80"/>
+    <flow id="flow_C2KW_car"  type="car"          route="r_C2KW" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="flow_C2KW_bus"  type="bus"          route="r_C2KW" begin="0" end="3600" vehsPerHour="20"/>
+<!-- From Panchaki to Kaladhungi East (PC2KE)   -->
+    <flow id="flow_PC2KE_bike" type="two_wheeler" route="r_PC2KE" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_PC2KE_auto" type="auto_rickshaw" route="r_PC2KE" begin="0" end="3600" vehsPerHour="80"/>
+    <flow id="flow_PC2KE_car"  type="car"          route="r_PC2KE" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="flow_PC2KE_bus"  type="bus"          route="r_PC2KE" begin="0" end="3600" vehsPerHour="20"/>
+<!-- From Panchaki to Kaladhungi West (PC2KW)   -->
+    <flow id="flow_PC2KW_bike" type="two_wheeler" route="r_PC2KW" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_PC2KW_auto" type="auto_rickshaw" route="r_PC2KW" begin="0" end="3600" vehsPerHour="80"/>
+    <flow id="flow_PC2KW_car"  type="car"          route="r_PC2KW" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="flow_PC2KW_bus"  type="bus"          route="r_PC2KW" begin="0" end="3600" vehsPerHour="20"/>
+<!-- From Panchaki to Choti Mukhani (PC2C)   -->
+    <flow id="flow_PC2C_bike" type="two_wheeler" route="r_PC2C" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_PC2C_auto" type="auto_rickshaw" route="r_PC2C" begin="0" end="3600" vehsPerHour="80"/>
+    <flow id="flow_PC2C_car"  type="car"          route="r_PC2C" begin="0" end="3600" vehsPerHour="60"/>
+    <flow id="flow_PC2C_bus"  type="bus"          route="r_PC2C" begin="0" end="3600" vehsPerHour="20"/>
+    <!-- U Turns -->
+    <flow id="flow_KE2KE_bike" type="two_wheeler" route="r_KE2KE" begin="0" end="3600" vehsPerHour="10"/>
+    <flow id="flow_KE2KE_auto" type="auto_rickshaw" route="r_KE2KE" begin="0" end="3600" vehsPerHour="10"/>
+    <flow id="flow_KE2KE_car"  type="car" route="r_KE2KE" begin="0" end="3600" vehsPerHour="2"/>
+    <flow id="flow_KW2KW_bike" type="two_wheeler" route="r_KW2KW" begin="0" end="3600" vehsPerHour="10"/>
+    <flow id="flow_KW2KW_auto" type="auto_rickshaw" route="r_KW2KW" begin="0" end="3600" vehsPerHour="10"/>
+    <flow id="flow_KW2KW_car"  type="car" route="r_KW2KW" begin="0" end="3600" vehsPerHour="2"/>
+    <flow id="flow_C2C_bike" type="two_wheeler" route="r_C2C" begin="0" end="3600" vehsPerHour="10"/>
+    <flow id="flow_C2C_auto" type="auto_rickshaw" route="r_C2C" begin="0" end="3600" vehsPerHour="10"/>
+    <flow id="flow_C2C_car"  type="car" route="r_C2C" begin="0" end="3600" vehsPerHour="2"/>
+    <flow id="flow_PC2PC_bike" type="two_wheeler" route="r_PC2PC" begin="0" end="3600" vehsPerHour="10"/>
+    <flow id="flow_PC2PC_auto" type="auto_rickshaw" route="r_PC2PC" begin="0" end="3600" vehsPerHour="10"/>
+    <flow id="flow_PC2PC_car"  type="car" route="r_PC2PC" begin="0" end="3600" vehsPerHour="2"/>
+
+<!-- ambulance -->
+     <!-- Emergency Ambulance Scheduled Departures (Rushing towards Hospital via Kaladhungi Rd) -->
+    <vehicle id="amb_01" type="ambulance" route="r_KE2C" depart="300" color="1,0,0"/>
+    <vehicle id="amb_02" type="ambulance" route="r_KE2C" depart="1200" color="1,0,0"/>
+    <vehicle id="amb_03" type="ambulance" route="r_KE2C" depart="2400" color="1,0,0"/>
+</routes>
